@@ -1,0 +1,1 @@
+#apply filter mask to hamiltonian
