@@ -1,0 +1,50 @@
+# ---- Python bytecode / build artefacts ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# ---- Test / tool caches ----
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# ---- Local environments ----
+.venv/
+venv/
+.env
+
+# ---- Scientific data (keep large inputs out of git) ----
+# wannier90 / QE files: reference them by path instead
+*.dat
+*.chk
+*.amn
+*.mmn
+*.eig
+*.cube
+*.npy
+*.npz
+*.h5
+# exception: small hand-written test inputs
+tests/data/**
+
+# ---- Generated results (scripts are tracked, outputs are not) ----
+experiments/output/
+*.png
+*.pdf
+
+# ---- Private notes ----
+notes/

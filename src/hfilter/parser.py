@@ -29,5 +29,50 @@ class HrData:
 
 
 def read_hr(file_path: str | os.PathLike) -> HrData:
+    """Read a wannier90 seedname_hr.dat file.
+    Raises
+    ------
+    ValueError  if the file is truncated or the (R, m, n) ordering is not the
+                wannier90 one.
+    """
+
     #parse the wannier90_hr.dat file to get the raw information
-    raise NotImplementedError("This method is not implemented yet.")
+    with open(file_path) as f:
+        header = f.readline().strip() #first line for header
+        num_wann = int(f.readline()) #second line for num_wann
+        nrpts = int(f.readline()) #third line for number of R
+        ndegen = []
+        # read the list of degeneracy for each R
+        while len(ndegen) < nrpts:
+            line = f.readline()
+            if not line:
+                raise ValueError(f"{file_name}: EOF while reading ndegen")
+            ndegen.extend(int(x) for x in line.split())
+        if len(ndegen) != nrpts:
+            raise ValueError(f"{file_name}: ndegen list is not completed, current length:{len(ndegen)}, expected length: {nrpts}")
+        ndegen = np.array(ndegen, dtype=int)
+        # matrix block: R1 R2 R3 m n ReH ImH, continued from current file position; data shape [[R1,R2,...m,..ImH],...]
+        data = np.loadtxt(f, ndmin=2)
+
+    #check data shape:
+    n_rows = nrpts * num_wann**2 #expected length of matrix element number
+    if data.shape != (n_rows, 7):
+        raise ValueError(f"{file_path}: expected ({n_rows},7) matrix rows, got {data.shape}")
+    # File order: m fastest, then n, then R  ->  reshape gives [iR, n, m, col]
+    blocks = data.reshape(nrpts, num_wann, num_wann, 7) #reshape make block[R][n][m] to give certain row.
+    blocks = blocks.transpose(0, 2, 1, 3) #switch the 1st and 2nd index, [iR, m, n, col]; 
+
+    #the (R1,R2,R3) for each R
+    irvec = blocks[:, 0, 0, :3].astype(int) # this give a list of irvec[iR]=[R1,R2,R3] of this iR index
+    ham_r = (blocks[..., 5] + 1j * blocks[..., 6]) #ham_r[iR, m, n], (m,n) order is  11 12 13 14... 21 22 23 24...
+
+    #order check: 
+    idx = np.arange(1, num_wann + 1)
+    if not (np.all(blocks[..., 3] == idx[None, :, None]) and      # m on axis 1 
+            np.all(blocks[..., 4] == idx[None, None, :])):         # n on axis 2
+        raise ValueError(f"{file_path}: (m, n) ordering is not wannier90's")
+    if not np.all(blocks[..., :3] == irvec[:, None, None, :]): 
+        raise ValueError(f"{file_path}: R is not constant within a block")
+
+    return HrData(header=header, num_wann=num_wann, nrpts=nrpts,
+                    ndegen=ndegen, irvec=irvec, ham_r=np.ascontiguousarray(ham_r)) #contiguousearray for performance and memory layout

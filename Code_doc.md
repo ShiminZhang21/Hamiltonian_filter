@@ -1,4 +1,4 @@
   Hamiltonian_filter/
   ├── src/          library: functions and classes only; nothing runs on import
   ├── tests/        one test file per src module
-  └── experiment/   scripts that use src to produce results
+  └── experiments/   scripts that use src to produce results
