@@ -46,10 +46,10 @@ def read_hr(file_path: str | os.PathLike) -> HrData:
         while len(ndegen) < nrpts:
             line = f.readline()
             if not line:
-                raise ValueError(f"{file_name}: EOF while reading ndegen")
+                raise ValueError(f"{file_path}: EOF while reading ndegen")
             ndegen.extend(int(x) for x in line.split())
         if len(ndegen) != nrpts:
-            raise ValueError(f"{file_name}: ndegen list is not completed, current length:{len(ndegen)}, expected length: {nrpts}")
+            raise ValueError(f"{file_path}: ndegen list is not completed, current length:{len(ndegen)}, expected length: {nrpts}")
         ndegen = np.array(ndegen, dtype=int)
         # matrix block: R1 R2 R3 m n ReH ImH, continued from current file position; data shape [[R1,R2,...m,..ImH],...]
         data = np.loadtxt(f, ndmin=2)
