@@ -7,7 +7,7 @@ name = "hfilter"
 version = "0.1.0"
 description = "Mask selected hoppings in wannier90 tight-binding Hamiltonians"
 requires-python = ">=3.10"
-dependencies = ["numpy"]
+dependencies = ["numpy", "scipy", "pandas"]
 
 [project.optional-dependencies]
 test = ["pytest"]
