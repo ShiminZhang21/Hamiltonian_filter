@@ -39,12 +39,14 @@ venv/
 *.npz
 *.h5
 # exception: small hand-written test inputs
-tests/data/**
+!tests/data/**
 
 # ---- Generated results (scripts are tracked, outputs are not) ----
 experiments/output/
 *.png
 *.pdf
+# exception: figures shown in the README
+!docs/images/*.png
 
 # ---- Private notes ----
 notes/

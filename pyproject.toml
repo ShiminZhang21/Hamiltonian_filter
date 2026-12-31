@@ -11,7 +11,7 @@ dependencies = ["numpy", "scipy", "pandas"]
 
 [project.optional-dependencies]
 test = ["pytest"]
-plot = ["matplotlib"]
+plot = ["matplotlib", "plotly"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

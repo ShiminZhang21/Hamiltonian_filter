@@ -88,7 +88,6 @@ def test_swapped_rows_raise(tmp_path):
 
 # ---------- real wannier90 output----------
 REAL = os.environ.get("HFILTER_HR_FILE")
-REAL = "/N/project/georgescu/zhanshim/scratch/FeSn/Wannier/Wannier_final/dp48_dn/FeSn_hr.dat"
 needs_real = pytest.mark.skipif(REAL is None, reason="set HFILTER_HR_FILE=/path/to/seedname_hr.dat")
 
 

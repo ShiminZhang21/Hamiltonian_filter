@@ -1,2 +1,0 @@
-  pytest -v                                                   # toy tests; real ones skipped
-  HFILTER_HR_FILE="/N/project/georgescu/zhanshim/scratch/FeSn/Wannier/Wannier_final/dp48_dn/FeSn_hr.dat" pytest -v            # include the real file
